@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Franix Digital | Web worlds for indie games</title>
+<meta name="description" content="Franix Digital designs showcase websites for indie game developers: trailers, devlogs, wishlists and press kits in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15123a;--deep:#0e0c2a;--panel:#211d5c;--line:#3b3690;--coin:#ffd23f;--mint:#3ee6c5;--text:#ece9ff;--mute:#aaa6d8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+h1,h2,h3,.px{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(21,18,58,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Chakra Petch",system-ui,sans-serif;font-weight:700;font-size:18px}
+.brand svg{width:30px;height:30px;transition:transform .2s steps(3)}
+.brand:hover svg{transform:translate(2px,-2px)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--coin)}
+.btn{display:inline-block;background:var(--coin);color:#1b1500;font-family:"Chakra Petch",system-ui,sans-serif;font-weight:700;font-size:16px;padding:13px 20px;text-decoration:none;box-shadow:0 5px 0 #b38d00;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #b38d00}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 #b38d00}
+.btn.alt{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--mint),0 5px 0 #1d8a79}
+.hero{padding:56px 0 40px}
+.hero .grid{display:grid;grid-template-columns:1fr;gap:28px}
+.hero h1{font-size:clamp(30px,6.4vw,62px);max-width:14ch}
+.hero p.lead{font-size:19px;color:var(--mute);max-width:46ch;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:16px}
+.world{position:relative;border:3px solid var(--line);background:var(--deep);box-shadow:8px 8px 0 var(--panel)}
+.world .bar{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:3px solid var(--line);font:600 14px "Chakra Petch",system-ui,sans-serif;color:var(--mute)}
+.world canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer}
+.world .hint{padding:8px 12px;font-size:14px;color:var(--mute);border-top:3px solid var(--line)}
+section{padding:64px 0}
+h2{font-size:clamp(24px,4vw,38px);margin-bottom:12px}
+.sub{color:var(--mute);max-width:56ch;margin:0 0 34px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.svc div{background:var(--panel);border-left:6px solid var(--mint);padding:20px}
+.svc div:nth-child(even){border-left-color:var(--coin)}
+.svc h3{font-size:17px;margin-bottom:8px}
+.svc p{margin:0;color:var(--mute);font-size:15.5px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.card{display:block;text-decoration:none;background:var(--panel);border:3px solid var(--line);transition:transform .15s;transform-style:preserve-3d}
+.card .top{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--deep);border-bottom:3px solid var(--line);font-size:13px;color:var(--mute)}
+.card .top i{width:9px;height:9px;background:var(--line);display:block}
+.card .top span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover{height:170px;display:grid;place-items:center;font:700 34px "Chakra Petch",system-ui,sans-serif;color:#fff;text-shadow:4px 4px 0 rgba(0,0,0,.35);background-size:22px 22px,auto}
+.card .body{padding:16px 18px 20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:0 0 14px;color:var(--mute);font-size:15.5px}
+.visit{font:700 16px "Chakra Petch",system-ui,sans-serif;color:var(--coin)}
+.card:hover{border-color:var(--coin)}
+.card:hover .visit{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;counter-reset:s}
+.steps div{counter-increment:s;padding:18px 18px 18px 0;border-top:6px solid var(--line)}
+.steps div:before{content:counter(s);display:inline-block;background:var(--mint);color:#06332b;font:700 15px "Chakra Petch",system-ui,sans-serif;padding:2px 9px;margin:-30px 0 10px;position:relative;top:-2px}
+.steps h3{font-size:16px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:15.5px}
+.contact{background:var(--deep);border-top:3px solid var(--line);text-align:left}
+.contact .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px}
+footer{padding:26px 0;color:var(--mute);font-size:14px;border-top:3px solid var(--line)}
+#boot{position:fixed;inset:0;z-index:20;background:var(--deep);display:grid;place-items:center;transition:opacity .4s;text-align:center}
+#boot b{font:700 clamp(22px,5vw,40px) "Chakra Petch",system-ui,sans-serif;color:var(--coin);animation:blink .6s steps(2) infinite}
+#boot.off{opacity:0;pointer-events:none}
+@keyframes blink{50%{opacity:.25}}
+@media(min-width:900px){.hero .grid{grid-template-columns:1fr 1.05fr;align-items:center}}
+@media(max-width:640px){nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><div><b>PRESS START</b></div></div>
+<nav><div class="wrap">
+<a class="brand" href="#top" aria-label="Franix Digital home"><svg class="logo" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"></svg>Franix Digital</a>
+<ul><li><a href="#what">What I build</a></li><li><a href="#work">Work</a></li><li><a href="#how">How it works</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+<main id="top">
+<div class="hero"><div class="wrap grid">
+<div>
+<h1>Your game deserves a web world of its own.</h1>
+<p class="lead">I design and build showcase websites for indie game developers: trailer, devlog, wishlist button and press kit, all in one place that feels like your game.</p>
+<div class="cta"><a class="btn" href="#work">See my work</a><a class="btn alt" href="#contact">Start your game’s site</a></div>
+</div>
+<div class="world" aria-label="Mini game: click or press space to jump and collect coins">
+<div class="bar"><span>FRANIX WORLD</span><span>Coins <b id="score">0</b></span></div>
+<canvas id="cv" width="480" height="240"></canvas>
+<div class="hint">Tap or press space to jump. Collect the coins.</div>
+</div>
+</div></div>
+
+<section id="what"><div class="wrap">
+<h2>What I build</h2>
+<p class="sub">Everything a player needs to find your game, trust it and wishlist it.</p>
+<div class="svc">
+<div><h3>Game showcase sites</h3><p>A home page built around your art, trailer and tone, not a template.</p></div>
+<div><h3>Devlog and news</h3><p>A simple place to post updates that keeps your community coming back.</p></div>
+<div><h3>Wishlist and press kit</h3><p>Store links, screenshots, logos and fact sheets ready for players and press.</p></div>
+<div><h3>Community setup</h3><p>Mailing list and Discord links wired in so fans can follow your progress.</p></div>
+</div></div></section>
+
+<section id="work" style="background:var(--deep)"><div class="wrap">
+<h2>Websites I’ve helped build</h2>
+<p class="sub">Open any project to visit the live site.</p>
+<div class="work">
+<a class="card" href="https://lightyearfrontier.com/" target="_blank" rel="noopener"><div class="top"><i></i><i></i><i></i><span>lightyearfrontier.com</span></div><div class="cover" style="background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(135deg,#ff8a3d,#2b6f8f)">LIGHTYEAR</div><div class="body"><h3>Lightyear Frontier</h3><p>Farming and exploration game website. I supported the site build.</p><span class="visit">Visit live site</span></div></a>
+<a class="card" href="https://grimkeepgame.com/" target="_blank" rel="noopener"><div class="top"><i></i><i></i><i></i><span>grimkeepgame.com</span></div><div class="cover" style="background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(135deg,#2c3e50,#0f6b5c)">GRIMKEEP</div><div class="body"><h3>Grimkeep</h3><p>Dark fantasy game website. I supported the site build.</p><span class="visit">Visit live site</span></div></a>
+<a class="card" href="https://waterparksimulator.com/" target="_blank" rel="noopener"><div class="top"><i></i><i></i><i></i><span>waterparksimulator.com</span></div><div class="cover" style="background-image:linear-gradient(rgba(255,255,255,.1) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.1) 2px,transparent 2px),linear-gradient(135deg,#00a8e8,#3ee6c5)">WATERPARK</div><div class="body"><h3>Waterpark Simulator</h3><p>Simulation game website. I supported the site build.</p><span class="visit">Visit live site</span></div></a>
+<a class="card" href="https://www.paydaythegame.com/payday2/" target="_blank" rel="noopener"><div class="top"><i></i><i></i><i></i><span>paydaythegame.com/payday2</span></div><div class="cover" style="background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(135deg,#b3261e,#2a1a1a)">PAYDAY 2</div><div class="body"><h3>Payday 2</h3><p>Heist shooter website. I supported the site build.</p><span class="visit">Visit live site</span></div></a>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="sub">Four steps, clear updates along the way.</p>
+<div class="steps">
+<div><h3>Talk</h3><p>Tell me about your game, your players and your launch date.</p></div>
+<div><h3>Design</h3><p>You get a look and layout built from your game’s art and mood.</p></div>
+<div><h3>Build</h3><p>Fast, mobile-friendly pages with your trailer, links and devlog.</p></div>
+<div><h3>Launch</h3><p>Live on your domain, search-ready, with help after release.</p></div>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Ready to build your game’s home?</h2>
+<p class="sub">Message me on Discord with your game’s name and what you need. I’ll reply with ideas and a quote.</p>
+<div class="row"><a class="btn" id="dlink" href="#contact">Chat on Discord</a><span class="px" style="align-self:center;color:var(--mint)">Opens my Discord profile</span></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Franix Digital. Websites for indie games.</div></footer>
+<script>
+// Discord link
+var DISCORD_INVITE="https://discord.com/users/1563383600974405766";
+document.getElementById("dlink").href=DISCORD_INVITE;document.getElementById("dlink").target="_blank";document.getElementById("dlink").rel="noopener";
+// Logo: pixel F with a portal pixel
+var F=["11111","10000","11110","10000","10000","10000","10000"],s="";
+F.forEach(function(r,y){for(var x=0;x<5;x++)if(r[x]=="1")s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#ffd23f"/>'});
+s+='<rect x="6" y="0" width="1" height="1" fill="#3ee6c5"/><rect x="6" y="1" width="1" height="1" fill="#3ee6c5"/><rect x="6" y="2" width="1" height="1" fill="#3ee6c5"/><rect x="5" y="1" width="1" height="1" fill="#3ee6c5"/>';
+document.querySelectorAll(".logo").forEach(function(e){e.innerHTML=s});
+// Start screen
+setTimeout(function(){document.getElementById("boot").classList.add("off")},900);
+// Mini world
+var cv=document.getElementById("cv"),c=cv.getContext("2d"),sc=document.getElementById("score");
+var W=480,H=240,G=190,p={y:G-24,v:0},coins=[],t=0,n=0,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function jump(){if(p.y>=G-24)p.v=-9}
+cv.addEventListener("pointerdown",jump);
+addEventListener("keydown",function(e){if(e.code=="Space"&&document.activeElement==document.body){e.preventDefault();jump()}});
+function box(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function hills(off,col,hh,wd){for(var x=-wd;x<W+wd;x+=wd){var ox=((x-off)%(W+wd*2)+(W+wd*2))%(W+wd*2)-wd;for(var i=0;i<hh;i+=8)box(ox+i/2,G-i,wd-i,8,col)}}
+function frame(){
+ t++;box(0,0,W,H,"#0e0c2a");
+ for(var i=0;i<18;i++)box((i*83+t*.1)%W,(i*37)%110,3,3,"#3b3690");
+ hills(t*.3,"#211d5c",64,160);hills(t*.8,"#2d2878",40,120);
+ box(0,G,W,H-G,"#3ee6c5");box(0,G+8,W,H,"#1d8a79");
+ for(var x=-(t*2%32);x<W;x+=32)box(x,G+16,16,8,"#177a69");
+ if(t%70==0)coins.push({x:W+10,y:G-30-(Math.random()<.5?0:46)});
+ p.v+=.6;p.y+=p.v;if(p.y>G-24){p.y=G-24;p.v=0}
+ // character
+ var py=p.y,leg=Math.floor(t/6)%2;
+ box(70,py,20,16,"#ffd23f");box(70,py-8,20,8,"#ffb703");box(82,py+2,4,4,"#15123a");
+ box(72,py+16,6,8-(p.y<G-24?0:leg*3),"#ff7b54");box(84,py+16,6,5+(p.y<G-24?3:leg*3),"#ff7b54");
+ coins=coins.filter(function(k){k.x-=3.2;box(k.x,k.y,10,10,"#ffd23f");box(k.x+3,k.y+3,4,4,"#b38d00");
+  if(k.x<92&&k.x>62&&k.y<py+22&&k.y+10>py){n++;sc.textContent=n;return false}return k.x>-12});
+ if(!still||t<2)requestAnimationFrame(frame)
+}
+frame();
+</script>
+</body>
+</html>
